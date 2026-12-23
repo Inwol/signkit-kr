@@ -1,0 +1,11 @@
+services:
+  signkit:
+    build: .
+    init: true
+    ports:
+      - "127.0.0.1:3377:3377"
+    shm_size: "512mb"
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:mode=1777

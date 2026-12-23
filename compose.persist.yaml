@@ -1,0 +1,12 @@
+services:
+  signkit:
+    command: ["node", "--import", "tsx", "server/main.ts"]
+    env_file: .env
+    environment:
+      PORT: "3377"
+      DATA_DIR: /app/data
+      SIGNKIT_CONTAINER: "1"
+    volumes:
+      - signkit_data:/app/data
+volumes:
+  signkit_data: {}

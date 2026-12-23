@@ -1,5 +1,7 @@
 # SignKit KR
 
+[English](README.en.md) · [브라우저 체험](https://inwol.github.io/signkit-kr/) · [자동 테스트](https://github.com/Inwol/signkit-kr/actions/workflows/ci.yml)
+
 직접 호스팅하는 한국어 전자계약·전자서명 웹 앱과 API입니다. PDF 위에 참여자별 입력란을 놓고, 비회원에게 개인 링크를 전달하고, 모두 서명하면 완료 PDF와 감사기록을 내려받을 수 있습니다. 개인은 기본 공간 하나로 시작하고 팀은 작업 공간과 역할을 나눠 사용합니다.
 
 [빠른 체험](#빠른-체험) · [운영 설정](docs/operations.md) · [API와 웹훅](docs/contracts.md) · [0.1에서 이전](docs/migration.md) · [MIT](LICENSE)
@@ -7,6 +9,20 @@
 ![가상 워크스페이스의 서명 요청과 진행 상태](docs/workspace.png)
 
 ## 빠른 체험
+
+**설치 없이 보기** · [공개 데모](https://inwol.github.io/signkit-kr/)에서 가상 참여자 2명의 서명부터 PDF 다운로드와 해시 확인까지 체험할 수 있습니다. 고정 예시만 사용하며 새로고침하면 초기화됩니다. 파일 업로드와 실제 인증은 설치형에서 사용할 수 있습니다.
+
+### Docker로 전체 앱 실행
+
+```sh
+git clone https://github.com/Inwol/signkit-kr.git
+cd signkit-kr
+docker compose up --build
+```
+
+터미널의 첫 링크를 같은 PC에서 여세요. 관리자 링크가 들어 있으므로 로그를 공유하지 마세요. 기본 구성은 임시 데모입니다. 종료 시 Ctrl+C를 누르고 `docker compose down`을 실행합니다.
+
+### Node.js로 전체 앱 실행
 
 Node.js 24.12 이상과 npm이 필요합니다. 새로 설치할 때 아래 명령을 실행합니다. 이미 프로젝트를 내려받았다면 프로젝트 폴더에서 `npm ci`부터 실행하세요.
 
@@ -55,6 +71,8 @@ npm run setup
 # .env에서 서버 주소와 보관 설정을 검토하세요.
 npm start
 ```
+
+Docker에서 데이터를 보존하려면 먼저 `npm run setup`으로 .env를 준비하고 `docker compose -f compose.yaml -f compose.persist.yaml up --build -d`로 시작하세요. [Docker만 설치한 경우의 키 생성 방법](README.en.md#persistent-installation)도 있습니다. 영속 볼륨과 저장 키를 백업하세요. 호스트의 기존 data 폴더가 자동 이전되지는 않습니다.
 
 기본 주소는 `http://127.0.0.1:3377`입니다. 생성된 `.env`의 `WORKSPACE_TOKEN`을 로그인 화면에 입력하세요. 외부 서비스 없이 개인 링크 방식으로 사용할 수 있습니다. 휴대전화 등 외부 기기에서 접근하려면 HTTPS 프록시와 `PUBLIC_ORIGIN`을 설정하세요. [환경 변수 예시](.env.example)와 [설치·보관·백업](docs/operations.md)을 참고하세요.
 

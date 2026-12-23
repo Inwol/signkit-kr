@@ -43,7 +43,7 @@ const contracts = new Contracts(vault, {
 })
 await contracts.seed()
 const http = server(app, token, contracts)
-http.listen(port, '127.0.0.1', () => {
+http.listen(port, process.env.SIGNKIT_CONTAINER === '1' ? '0.0.0.0' : '127.0.0.1', () => {
   console.log('연습 모드 · 가상 데이터만 사용하세요. 종료 시 임시 폴더를 삭제합니다.')
   console.log('관리자 화면 열기  ' + origin + '/#' + root)
   console.log('교육용 호환 예시  ' + origin + '/legacy#' + token)

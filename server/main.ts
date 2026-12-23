@@ -72,6 +72,8 @@ const contracts = new Contracts(new Vault(dir, db), {
   notify: env.NOTIFY_URL ? signedHook(env.NOTIFY_URL, env.NOTIFY_SECRET || '') : undefined,
 })
 setInterval(() => void contracts.flush().catch(() => console.warn('SignKit queue unavailable')), 5000).unref()
-server(app, legacy ? env.ADMIN_TOKEN || '' : root, contracts).listen(port, '127.0.0.1', () =>
-  console.log('SignKit KR · ' + url.origin),
+server(app, legacy ? env.ADMIN_TOKEN || '' : root, contracts).listen(
+  port,
+  process.env.SIGNKIT_CONTAINER === '1' ? '0.0.0.0' : '127.0.0.1',
+  () => console.log('SignKit KR · ' + url.origin),
 )

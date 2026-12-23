@@ -1,0 +1,266 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f3f6f7;
+  color: #182d34;
+  font:
+    15px/1.5 -apple-system,
+    BlinkMacSystemFont,
+    'Apple SD Gothic Neo',
+    'Malgun Gothic',
+    sans-serif;
+  letter-spacing: -0.02em;
+}
+header {
+  background: #fff;
+  border-bottom: 1px solid #d8e2e3;
+}
+header > div,
+main {
+  max-width: 1110px;
+  width: 92%;
+  margin: auto;
+}
+header > div,
+.title,
+strong,
+.flex,
+.track,
+button,
+a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+header > div {
+  min-height: 76px;
+}
+strong {
+  font-size: 22px;
+  gap: 8px;
+  letter-spacing: -0.06em;
+}
+i {
+  color: white;
+  background: #106759;
+  border-radius: 10px;
+  font: italic 700 23px/36px Georgia;
+  width: 36px;
+  text-align: center;
+}
+sup {
+  font-size: 11px;
+  letter-spacing: 0;
+  color: #106759;
+}
+header span {
+  margin-right: auto;
+  font-size: 12px;
+  font-weight: 600;
+  color: #086252;
+  background: #e4f5ed;
+  border-radius: 20px;
+  padding: 5px 9px;
+}
+button,
+a {
+  justify-content: center;
+  border: 1px solid #d4dedf;
+  border-radius: 10px;
+  background: white;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 10px 15px;
+  font-size: 14px;
+  color: inherit;
+  text-decoration: none;
+}
+a {
+  color: #0c675b;
+  border: none;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+button:hover:enabled {
+  background: #e4f5ed;
+  color: #0c675b;
+}
+main {
+  padding: 30px 0 56px;
+}
+.title {
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+small {
+  font-size: 13px;
+  color: #176757;
+  font-weight: 700;
+}
+h1 {
+  font-size: 30px;
+  margin: 4px 0;
+  letter-spacing: -0.05em;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 350px;
+  align-items: start;
+  gap: 28px;
+}
+article {
+  background: #dfe7e9;
+  border-radius: 16px;
+  padding: 22px;
+}
+canvas {
+  width: 100%;
+  display: block;
+  background: #fff;
+  box-shadow: 0 2px 12px #28373716;
+}
+aside {
+  position: sticky;
+  top: 15px;
+  background: white;
+  border-radius: 16px;
+  padding: 25px;
+  border: 1px solid #d8e2e3;
+}
+p {
+  color: #586e74;
+  word-break: keep-all;
+}
+h2 {
+  margin: 22px 0 8px;
+  font-size: 22px;
+}
+.track {
+  gap: 6px;
+  margin-top: 14px;
+}
+.track div {
+  background: #e7eded;
+  flex: 1;
+  height: 5px;
+  border-radius: 6px;
+}
+.track .on,
+.primary {
+  background: #106759;
+  color: white;
+}
+.primary {
+  width: 100%;
+  padding: 14px;
+  margin-top: 18px;
+  border: none;
+  font-size: 15px;
+}
+.entry {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 0;
+  border-bottom: 1px solid #e2ebea;
+}
+.done {
+  color: #096b58;
+  font-weight: 700;
+}
+label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 19px 0 10px;
+}
+input {
+  accent-color: #106759;
+  width: 19px;
+  height: 19px;
+  flex: none;
+}
+#warning {
+  padding-top: 15px;
+  border-top: 1px solid #e2ebea;
+  margin-top: 20px;
+  font-size: 13px;
+}
+.flex button {
+  flex: 1;
+}
+.chosen {
+  border-color: #106759;
+  background: #ecfaf7;
+  color: #106759;
+}
+code {
+  font-size: 11px;
+  word-break: break-all;
+  display: block;
+  color: #405565;
+  background: #f4f7f8;
+  padding: 10px;
+  border-radius: 7px;
+}
+.sign {
+  font: italic bold 27px/1.5 Georgia;
+  color: #17395b;
+  text-align: center;
+  background: #f2f6f8;
+  margin: 14px 0;
+  padding: 10px;
+  border-radius: 10px;
+}
+.stamp {
+  color: #a22e39;
+  font-style: normal;
+}
+@media (max-width: 810px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  article {
+    padding: 9px;
+  }
+  aside {
+    position: static;
+    padding: 19px;
+  }
+  header > div {
+    gap: 6px;
+    min-height: 64px;
+  }
+  header strong {
+    font-size: 18px;
+  }
+  header a,
+  header button {
+    padding: 8px;
+    font-size: 12px;
+  }
+  header span {
+    font-size: 10px;
+    padding: 4px 6px;
+  }
+  h1 {
+    font-size: 22px;
+  }
+  main {
+    padding-top: 19px;
+  }
+  .title {
+    margin-bottom: 12px;
+  }
+  #reset {
+    flex-shrink: 0;
+  }
+  small {
+    font-size: 12px;
+  }
+}

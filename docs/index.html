@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>SignKit KR · Try a sample agreement</title>
+    <link rel="stylesheet" href="demo.css" />
+    <script defer src="demo.js"></script>
+  </head>
+  <body>
+    <header>
+      <div>
+        <strong><i>S</i> SignKit <sup>KR</sup></strong
+        ><span id="badge">공개 체험</span><button id="lang">English</button
+        ><a href="https://github.com/Inwol/signkit-kr" rel="noreferrer">GitHub ↗</a>
+      </div>
+    </header>
+    <main>
+      <div class="title">
+        <div>
+          <small id="guide"></small>
+          <h1 id="heading"></h1>
+        </div>
+        <button id="reset"></button>
+      </div>
+      <div class="layout">
+        <article>
+          <canvas id="paper" width="1240" height="1754" aria-label="Sample document"></canvas>
+        </article>
+        <aside>
+          <div id="step"></div>
+          <div id="panel"></div>
+          <p id="warning"></p>
+          <a id="install" href="https://github.com/Inwol/signkit-kr#readme"></a>
+        </aside>
+      </div>
+      <noscript>JavaScript is required to preview the sample contract.</noscript>
+    </main>
+  </body>
+</html>

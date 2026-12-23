@@ -20,12 +20,14 @@ for (const [face, slug] of Object.entries(fonts)) {
 }
 await writeFile('dist/fonts.css', css)
 await build({
-  entryPoints: ['ui/app.tsx'],
+  entryPoints: ['ui/app.tsx', 'ui/workspace.tsx'],
   bundle: true,
-  outfile: 'dist/app.js',
+  outdir: 'dist',
   minify: true,
   jsx: 'automatic',
   target: 'es2022',
   legalComments: 'eof',
 })
 await copyFile('ui/index.html', 'dist/index.html')
+
+await copyFile('ui/workspace.html', 'dist/workspace.html')

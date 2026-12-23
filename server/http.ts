@@ -1,3 +1,4 @@
+import type { Contracts } from './contracts/service'
 import { createServer, type IncomingMessage } from 'node:http'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
@@ -26,7 +27,7 @@ async function json(req: IncomingMessage) {
   throw new Problem('입력을 확인하세요.')
 }
 
-export function server(app: Signing, adminToken: string) {
+export function server(app: Signing, adminToken: string, contracts?: Contracts) {
   requireThat(/^[A-Za-z0-9_-]{32,128}$/.test(adminToken), 'ADMIN_TOKEN을 설정하세요.')
   return createServer(async (req, res) => {
     res.setHeader('Cache-Control', 'private, no-store')
@@ -58,9 +59,17 @@ export function server(app: Signing, adminToken: string) {
       const get = req.method === 'GET'
       requireThat(get || req.method === 'POST', '지원하지 않는 메서드입니다.', 405)
       if (!path.startsWith('/api/')) {
-        const file = ['/', '/sign'].includes(path) ? 'index.html' : path.slice(1)
+        const file =
+          contracts && ['/', '/s', '/join'].includes(path)
+            ? 'workspace.html'
+            : ['/', '/sign', '/legacy'].includes(path)
+              ? 'index.html'
+              : path.slice(1)
         requireThat(
-          get && /^(index\.html|app\.(js|css)|fonts\.css|Esign[A-Za-z]+(\.woff2|-LICENSE\.txt))$/.test(file),
+          get &&
+            /^((?:index|workspace)\.html|(?:app|workspace)\.(js|css)|fonts\.css|Esign[A-Za-z]+(\.woff2|-LICENSE\.txt))$/.test(
+              file,
+            ),
           '페이지가 없습니다.',
           404,
         )
@@ -85,6 +94,34 @@ export function server(app: Signing, adminToken: string) {
         agent: req.headers['user-agent'] || '',
         session: String(req.headers['x-sign-session'] || ''),
       }
+      if (contracts && path.startsWith('/api/v2/')) {
+        const route = path.slice(8)
+        app.db.limit('v2:entry:' + ip, 900, 60000, app.now())
+        let data: unknown
+        if (!get && route === 'assets') {
+          contracts.auth(token)
+          requireThat(req.headers['content-type'] === 'application/pdf', 'PDF 형식만 지원합니다.', 415)
+          const chunks: Buffer[] = []
+          let size = 0
+          for await (const chunk of req) {
+            size += chunk.length
+            requireThat(size <= 5242880, '최대 5 MiB입니다.', 413)
+            chunks.push(chunk)
+          }
+          data = Buffer.concat(chunks)
+        } else if (!get) data = await json(req)
+        const result = await contracts.route(route, token, actor, data)
+        if (Buffer.isBuffer(result)) {
+          res.writeHead(200, {
+            'Content-Type': 'application/pdf',
+            'Content-Disposition': 'attachment; filename="signkit.pdf"',
+          })
+          res.end(result)
+          return
+        }
+        return reply(result)
+      }
+      if (contracts && !contracts.cfg.legacy) throw new Problem('호환 모드가 꺼져 있습니다.', 404)
       if (path === '/api/info' && get) return reply({ demo: app.config.demo })
       if (path.startsWith('/api/admin/')) {
         if (!token || !matches(token, adminToken)) {

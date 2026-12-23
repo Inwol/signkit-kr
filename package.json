@@ -1,7 +1,7 @@
 {
   "name": "signkit-kr",
-  "version": "0.1.0",
-  "description": "한국어 전자서명 서식 편집기, 서명 요청 API, 서명자 웹 화면 및 PDF 보관 도구",
+  "version": "0.2.0",
+  "description": "워크스페이스 기반 전자계약 및 PDF 다자 서명 도구",
   "license": "MIT",
   "private": true,
   "type": "module",
@@ -14,7 +14,8 @@
     "start": "npm run build && node --env-file-if-exists=.env --import tsx server/main.ts",
     "check": "tsc --noEmit",
     "test": "npm run build && node --import tsx --test tests/*.test.ts",
-    "demo": "npm run build && node --import tsx scripts/demo.ts"
+    "demo": "npm run build && node --import tsx scripts/demo.ts",
+    "migrate": "node scripts/migrate.mjs"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "3.1196.0",
@@ -24,6 +25,7 @@
     "@fontsource/nanum-brush-script": "5.3.1",
     "@fontsource/nanum-gothic": "5.3.1",
     "@fontsource/nanum-pen-script": "5.3.1",
+    "@napi-rs/canvas": "1.0.13",
     "@tiptap/core": "3.35.3",
     "@tiptap/extension-image": "3.35.3",
     "@tiptap/extension-table": "3.35.3",
@@ -33,6 +35,8 @@
     "@tiptap/starter-kit": "3.35.3",
     "esbuild": "0.28.2",
     "lucide-react": "1.96.0",
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "6.5.438",
     "playwright": "1.66.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
@@ -44,7 +48,6 @@
     "@types/node": "24.19.5",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
-    "pdfjs-dist": "6.5.438",
     "prettier": "3.10.3",
     "typescript": "7.1.2"
   }

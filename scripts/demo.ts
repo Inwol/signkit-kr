@@ -1,3 +1,5 @@
+import { Vault } from '../server/contracts/db'
+import { Contracts } from '../server/contracts/service'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -30,14 +32,26 @@ app.create(
   })),
   'demo',
 )
-const http = server(app, token)
+const vault = new Vault(dir, db)
+const root = randomToken()
+const contracts = new Contracts(vault, {
+  demo: true,
+  origin,
+  root,
+  archive: app.config.archive,
+  legacy: true,
+})
+await contracts.seed()
+const http = server(app, token, contracts)
 http.listen(port, '127.0.0.1', () => {
   console.log('연습 모드 · 가상 데이터만 사용하세요. 종료 시 임시 폴더를 삭제합니다.')
-  console.log('관리자 화면 열기  ' + origin + '/#' + token)
+  console.log('관리자 화면 열기  ' + origin + '/#' + root)
+  console.log('교육용 호환 예시  ' + origin + '/legacy#' + token)
 })
 for (const signal of ['SIGINT', 'SIGTERM'])
   process.once(signal, () =>
     http.close(() => {
+      vault.close()
       db.close()
       rmSync(dir, { recursive: true, force: true })
       process.exit(0)

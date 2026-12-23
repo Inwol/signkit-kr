@@ -1,13 +1,22 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Check, Copy, Download, ExternalLink, PenTool, X } from 'lucide-react'
 export const signing = location.pathname === '/sign'
-const storageKey = signing ? 'sign-key' : 'admin-key'
+const storageKey =
+  location.pathname === '/s'
+    ? 'v2:party'
+    : location.pathname === '/join'
+      ? 'v2:join'
+      : document.documentElement.dataset.contracts
+        ? 'v2:workspace'
+        : signing
+          ? 'sign-key'
+          : 'admin-key'
 const incoming = location.hash.slice(1)
 if (incoming) {
   sessionStorage.setItem(storageKey, incoming)
   history.replaceState({}, '', location.pathname)
 }
-const session = sessionStorage.getItem('sign-session') || crypto.randomUUID()
+export const session = sessionStorage.getItem('sign-session') || crypto.randomUUID()
 sessionStorage.setItem('sign-session', session)
 export const token = () => sessionStorage.getItem(storageKey) || ''
 export const login = (key: string) => sessionStorage.setItem(storageKey, key.trim())

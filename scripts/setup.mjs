@@ -3,7 +3,9 @@ import { writeFileSync } from 'node:fs'
 const secret = () => randomBytes(32).toString('base64url')
 writeFileSync(
   '.env',
-  `ADMIN_TOKEN=${secret()}
+  `WORKSPACE_TOKEN=${secret()}
+ENABLE_LEGACY=false
+ADMIN_TOKEN=${secret()}
 DATA_KEY=${secret()}
 PUBLIC_ORIGIN=http://127.0.0.1:3377
 PORT=3377
@@ -13,6 +15,4 @@ SMS_TOKEN=
 `,
   { mode: 0o600, flag: 'wx' },
 )
-console.log(
-  '.env에 관리자 키와 저장 키를 생성했습니다. SMS_URL과 SMS_TOKEN을 설정하고 파일을 안전하게 백업하세요.',
-)
+console.log('.env에 사용자 키와 저장 키를 생성했습니다. WORKSPACE_TOKEN으로 로그인하세요.')

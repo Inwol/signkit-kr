@@ -20,3 +20,5 @@ tmp/
 !docs/mobile.png
 !docs/styles.png
 output/
+!docs/workspace.png
+!docs/guest.png

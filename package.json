@@ -1,0 +1,51 @@
+{
+  "name": "signkit-kr",
+  "version": "0.1.0",
+  "description": "한국어 전자서명 서식 편집기, 서명 요청 API, 서명자 웹 화면 및 PDF 보관 도구",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.12.0"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "build": "node scripts/build.mjs",
+    "start": "npm run build && node --env-file-if-exists=.env --import tsx server/main.ts",
+    "check": "tsc --noEmit",
+    "test": "npm run build && node --import tsx --test tests/*.test.ts",
+    "demo": "npm run build && node --import tsx scripts/demo.ts"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "3.1196.0",
+    "@fontsource/gaegu": "5.3.1",
+    "@fontsource/gowun-batang": "5.3.1",
+    "@fontsource/hi-melody": "5.3.1",
+    "@fontsource/nanum-brush-script": "5.3.1",
+    "@fontsource/nanum-gothic": "5.3.1",
+    "@fontsource/nanum-pen-script": "5.3.1",
+    "@tiptap/core": "3.35.3",
+    "@tiptap/extension-image": "3.35.3",
+    "@tiptap/extension-table": "3.35.3",
+    "@tiptap/extension-text-align": "3.35.3",
+    "@tiptap/pm": "3.35.3",
+    "@tiptap/react": "3.35.3",
+    "@tiptap/starter-kit": "3.35.3",
+    "esbuild": "0.28.2",
+    "lucide-react": "1.96.0",
+    "playwright": "1.66.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sharp": "0.35.6",
+    "tsx": "4.23.16",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "pdfjs-dist": "6.5.438",
+    "prettier": "3.10.3",
+    "typescript": "7.1.2"
+  }
+}
